@@ -1,0 +1,1861 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#7b1c1c">
+<meta name="description" content="LINK — Advance Your World. Discover local businesses, freelancers, community projects, partner packages and opportunities in Mbombela, South Africa.">
+<title>LINK | Advance Your World</title>
+
+<style>
+:root {
+  --crimson: #7b1c1c;
+  --green: #1b7b61;
+  --gold: #d4af37;
+  --white: #ffffff;
+  --beige: #f5f2eb;
+  --cream: #faf8f5;
+  --black: #111111;
+  --charcoal: #333333;
+  --muted: #777777;
+  --border: #e9e5dc;
+  --shadow: 0 8px 30px rgba(0,0,0,.07);
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--black);
+  background: var(--white);
+  min-height: 100vh;
+  line-height: 1.55;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1100px, calc(100% - 40px));
+  margin: auto;
+}
+
+.hidden { display: none !important; }
+
+/* HEADER */
+
+.top-header {
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+  padding: 12px 5%;
+  background: var(--white);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.brand-symbol {
+  width: 37px;
+  height: 37px;
+  background: var(--crimson);
+  color: white;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  font-weight: 900;
+  position: relative;
+  overflow: hidden;
+}
+
+.brand-symbol::after {
+  content: "";
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--gold);
+  right: 4px;
+  top: 4px;
+}
+
+.brand-name {
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--crimson);
+}
+
+.brand-name span { color: var(--green); }
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  border: 1px solid transparent;
+  background: var(--cream);
+  border-radius: 30px;
+  padding: 8px 16px;
+  font-size: 13px;
+  color: var(--charcoal);
+  transition: .2s;
+}
+
+.pill:hover, .pill.active {
+  background: var(--crimson);
+  color: white;
+}
+
+.contact-button {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 11px 19px;
+  border-radius: 30px;
+  font-weight: 700;
+  font-size: 13px;
+  transition: .2s;
+}
+
+.contact-button:hover { background: var(--crimson); }
+
+/* HOME */
+
+.home-view {
+  min-height: calc(100vh - 76px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80px 20px 50px;
+}
+
+.hero {
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+  margin: 0 auto 28px;
+}
+
+#link-doodle-hero {
+  min-height: 175px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+/* ==================================================
+   CUSTOM LINK ANIMATION / VIDEO INSERTION POINT
+
+   Replace the contents of #link-doodle-hero with your
+   own self-contained HTML5, Canvas, SVG or video code.
+
+   Example:
+   <video autoplay muted loop playsinline>
+     <source src="YOUR-VIDEO-PATH.mp4" type="video/mp4">
+   </video>
+
+   Keep the container responsive and self-contained.
+   ================================================== */
+
+.doodle-logo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float 4s ease-in-out infinite;
+}
+
+.doodle-text {
+  font-size: clamp(75px, 15vw, 125px);
+  font-weight: 900;
+  letter-spacing: -9px;
+  color: var(--crimson);
+  line-height: 1;
+  text-shadow: 3px 4px 0 rgba(123,28,28,.06);
+}
+
+.doodle-text span { color: var(--green); }
+
+.doodle-dot {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--gold);
+  top: 4px;
+  right: 1px;
+  animation: pulse 2s infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: .65; }
+}
+
+.tagline {
+  color: var(--charcoal);
+  font-size: 14px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  margin-top: 10px;
+}
+
+.hero-heading {
+  font-size: clamp(24px, 4vw, 34px);
+  font-weight: 500;
+  margin-top: 35px;
+  margin-bottom: 8px;
+}
+
+.hero-subtitle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+/* SEARCH */
+
+.search-wrapper {
+  width: min(650px, 100%);
+  position: relative;
+  z-index: 10;
+}
+
+.search-box {
+  display: flex;
+  align-items: center;
+  border: 1px solid #dedede;
+  border-radius: 40px;
+  padding: 0 20px;
+  min-height: 57px;
+  background: white;
+  box-shadow: 0 2px 9px rgba(0,0,0,.05);
+  transition: .25s;
+}
+
+.search-box:focus-within {
+  box-shadow: var(--shadow);
+  border-color: var(--gold);
+}
+
+.search-icon {
+  font-size: 21px;
+  color: var(--muted);
+  margin-right: 13px;
+}
+
+.search-box input {
+  flex: 1;
+  width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  color: var(--black);
+}
+
+.clear-button {
+  border: none;
+  background: transparent;
+  font-size: 23px;
+  color: var(--muted);
+  padding: 5px;
+}
+
+.suggestions {
+  position: absolute;
+  top: calc(100% + 8px);
+  width: 100%;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  display: none;
+  z-index: 20;
+}
+
+.suggestions.show { display: block; }
+
+.suggestion-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  width: 100%;
+  padding: 13px 20px;
+  text-align: left;
+  background: white;
+  border: none;
+  font-size: 14px;
+}
+
+.suggestion-item:hover { background: var(--beige); }
+
+.suggestion-item .suggestion-icon {
+  color: var(--green);
+  font-size: 17px;
+}
+
+/* TRENDING */
+
+.trending {
+  width: min(550px, 100%);
+  margin-top: 45px;
+}
+
+.trending-heading {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  font-weight: 800;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.trending-list {
+  display: grid;
+  gap: 3px;
+}
+
+.trending-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: transparent;
+  padding: 11px 12px;
+  border-radius: 9px;
+  font-size: 14px;
+  color: var(--charcoal);
+  transition: .2s;
+}
+
+.trending-item:hover {
+  background: var(--beige);
+  color: var(--crimson);
+}
+
+.trending-item span:first-child {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.trending-arrow {
+  color: var(--green);
+  font-weight: 900;
+}
+
+/* RESULTS VIEW */
+
+.results-view { padding-bottom: 70px; }
+
+.results-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(255,255,255,.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.results-header-main {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 17px 0 12px;
+}
+
+.results-header .brand-name { font-size: 21px; }
+
+.results-search {
+  width: min(620px, 100%);
+}
+
+.results-search .search-box {
+  min-height: 46px;
+  border-radius: 30px;
+}
+
+.results-search input { font-size: 14px; }
+
+.result-tabs {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  padding: 7px 0 12px;
+  scrollbar-width: none;
+}
+
+.result-tabs::-webkit-scrollbar { display: none; }
+
+.tab {
+  border: none;
+  background: none;
+  white-space: nowrap;
+  color: var(--muted);
+  padding: 6px 2px;
+  font-size: 13px;
+  border-bottom: 2px solid transparent;
+}
+
+.tab.active {
+  color: var(--crimson);
+  border-color: var(--crimson);
+  font-weight: 700;
+}
+
+.results-content {
+  width: min(760px, calc(100% - 40px));
+  margin: 30px auto;
+}
+
+.result-count {
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 0 17px 4px;
+}
+
+.overview {
+  background: var(--beige);
+  border: 1px solid var(--gold);
+  border-left: 5px solid var(--gold);
+  padding: 21px 23px;
+  border-radius: 12px;
+  margin-bottom: 27px;
+}
+
+.overview-label {
+  color: var(--crimson);
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 9px;
+}
+
+.overview h2 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.overview p {
+  font-size: 14px;
+  color: var(--charcoal);
+  line-height: 1.7;
+}
+
+.result-card {
+  padding: 19px 5px 22px;
+  border-bottom: 1px solid var(--border);
+  transition: .2s;
+}
+
+.breadcrumb {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.result-title {
+  display: inline-block;
+  color: var(--crimson);
+  font-size: 19px;
+  font-weight: 700;
+  margin-bottom: 7px;
+  cursor: pointer;
+}
+
+.result-title:hover { text-decoration: underline; }
+
+.result-description {
+  color: var(--charcoal);
+  font-size: 14px;
+  line-height: 1.65;
+  max-width: 670px;
+}
+
+.result-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  align-items: center;
+  margin-top: 12px;
+}
+
+.price-badge {
+  color: var(--green);
+  background: #e9f3ef;
+  border-radius: 20px;
+  padding: 4px 11px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.category-badge {
+  color: var(--muted);
+  background: var(--beige);
+  border-radius: 20px;
+  padding: 4px 10px;
+  font-size: 11px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 55px 15px;
+  color: var(--muted);
+}
+
+.empty-state h3 {
+  color: var(--charcoal);
+  margin-bottom: 9px;
+}
+
+/* DETAIL VIEW */
+
+.detail-view {
+  padding: 35px 0 80px;
+  min-height: 80vh;
+}
+
+.back-button {
+  background: none;
+  border: none;
+  color: var(--crimson);
+  font-weight: 700;
+  font-size: 14px;
+  margin-bottom: 30px;
+}
+
+.detail-card {
+  width: min(790px, calc(100% - 40px));
+  margin: auto;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+
+.detail-banner {
+  background: var(--beige);
+  padding: 38px;
+  border-bottom: 3px solid var(--gold);
+}
+
+.detail-category {
+  color: var(--green);
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+}
+
+.detail-banner h1 {
+  font-size: clamp(27px, 5vw, 38px);
+  line-height: 1.2;
+  margin: 12px 0;
+  color: var(--crimson);
+}
+
+.detail-price {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--green);
+}
+
+.detail-body { padding: 35px; }
+
+.detail-section { margin-bottom: 30px; }
+
+.detail-section h3 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+
+.detail-section p {
+  font-size: 14px;
+  color: var(--charcoal);
+  line-height: 1.8;
+}
+
+.deliverables {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.deliverables li {
+  display: flex;
+  gap: 10px;
+  font-size: 14px;
+  color: var(--charcoal);
+}
+
+.deliverables li::before {
+  content: "✓";
+  color: var(--green);
+  font-weight: 900;
+}
+
+.promo-note {
+  padding: 15px;
+  background: var(--beige);
+  border-radius: 10px;
+  border-left: 4px solid var(--gold);
+  font-size: 13px;
+  color: var(--charcoal);
+}
+
+.detail-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.cta {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 14px 22px;
+  border-radius: 30px;
+  font-size: 14px;
+  font-weight: 800;
+  border: none;
+  transition: .2s;
+}
+
+.cta-whatsapp {
+  background: var(--green);
+  color: white;
+}
+
+.cta-call {
+  background: var(--crimson);
+  color: white;
+}
+
+.cta-email {
+  background: var(--beige);
+  color: var(--charcoal);
+}
+
+.cta:hover { opacity: .85; }
+
+/* FOOTER */
+
+footer {
+  padding: 30px 20px;
+  background: var(--cream);
+  border-top: 1px solid var(--border);
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-brand {
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: var(--crimson);
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.footer-links {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+
+.footer-links a:hover { color: var(--crimson); }
+
+@media (max-width: 760px) {
+  .top-header {
+    padding: 13px 17px;
+    flex-wrap: wrap;
+  }
+
+  .header-nav {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 3px;
+  }
+
+  .header-nav .pill { white-space: nowrap; }
+
+  .contact-button {
+    margin-left: auto;
+    padding: 9px 12px;
+  }
+
+  .home-view {
+    padding-top: 45px;
+  }
+
+  #link-doodle-hero { min-height: 135px; }
+
+  .hero-heading { margin-top: 22px; }
+
+  .trending { margin-top: 35px; }
+
+  .results-header-main {
+    flex-wrap: wrap;
+    gap: 13px;
+  }
+
+  .results-search { width: 100%; }
+
+  .results-content { margin-top: 22px; }
+
+  .detail-banner { padding: 26px 22px; }
+  .detail-body { padding: 24px 21px; }
+
+  .detail-cta { flex-direction: column; }
+  .cta { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HOME HEADER -->
+<header class="top-header" id="home-header">
+  <div class="brand" onclick="goHome()" role="button" tabindex="0"
+       onkeydown="if(event.key==='Enter')goHome()">
+    <div class="brand-symbol">L</div>
+    <div class="brand-name">L<span>INK</span></div>
+  </div>
+
+  <nav class="header-nav" aria-label="Main categories">
+    <button class="pill active" onclick="searchCategory('All')">All</button>
+    <button class="pill" onclick="searchCategory('Packages')">Packages</button>
+    <button class="pill" onclick="searchCategory('Green Fever')">Green Fever</button>
+    <button class="pill" onclick="searchCategory('Magazine')">Magazine</button>
+    <button class="pill" onclick="searchCategory('Talent')">Talent</button>
+  </nav>
+
+  <button class="contact-button" onclick="contactLINK()">
+    Contact / Book
+  </button>
+</header>
+
+<!-- HOME VIEW -->
+<main id="home-view" class="home-view">
+
+  <section class="hero">
+
+    <div id="link-doodle-hero">
+
+      <!-- CUSTOM HTML / VIDEO / CANVAS ANIMATION GOES HERE -->
+
+      <div class="doodle-logo">
+        <div class="doodle-text">L<span>INK</span></div>
+        <div class="doodle-dot"></div>
+      </div>
+
+    </div>
+
+    <div class="tagline">ADVANCE YOUR WORLD</div>
+
+    <h1 class="hero-heading">Discover. Connect. Advance.</h1>
+
+    <p class="hero-subtitle">
+      Your connection to local business, talent and community in Mbombela.
+    </p>
+
+  </section>
+
+  <section class="search-wrapper">
+
+    <div class="search-box">
+      <span class="search-icon">⌕</span>
+
+      <input
+        id="home-search"
+        type="search"
+        placeholder="Search LINK services, businesses, opportunities..."
+        autocomplete="off"
+        aria-label="Search LINK"
+      >
+
+      <button class="clear-button hidden" id="home-clear"
+              aria-label="Clear search" onclick="clearSearch('home')">×</button>
+    </div>
+
+    <div class="suggestions" id="home-suggestions"></div>
+
+  </section>
+
+  <section class="trending">
+
+    <div class="trending-heading">↗ Trending on LINK</div>
+
+    <div class="trending-list" id="trending-list"></div>
+
+  </section>
+
+</main>
+
+<!-- RESULTS VIEW -->
+<main id="results-view" class="results-view hidden">
+
+  <header class="results-header">
+    <div class="container">
+
+      <div class="results-header-main">
+
+        <div class="brand" onclick="goHome()">
+          <div class="brand-symbol">L</div>
+          <div class="brand-name">L<span>INK</span></div>
+        </div>
+
+        <div class="results-search">
+
+          <div class="search-box">
+            <span class="search-icon">⌕</span>
+
+            <input
+              id="results-search"
+              type="search"
+              placeholder="Search LINK..."
+              autocomplete="off"
+              aria-label="Refine search"
+            >
+
+            <button class="clear-button hidden" id="results-clear"
+                    onclick="clearSearch('results')" aria-label="Clear">×</button>
+          </div>
+
+          <div class="suggestions" id="results-suggestions"></div>
+
+        </div>
+
+      </div>
+
+      <nav class="result-tabs" aria-label="Search filters">
+        <button class="tab active" onclick="setFilter('All',this)">All</button>
+        <button class="tab" onclick="setFilter('Packages',this)">Packages</button>
+        <button class="tab" onclick="setFilter('Green Fever',this)">Green Fever</button>
+        <button class="tab" onclick="setFilter('Magazine',this)">Magazine</button>
+        <button class="tab" onclick="setFilter('Talent',this)">Talent</button>
+        <button class="tab" onclick="setFilter('Partners',this)">Partners</button>
+      </nav>
+
+    </div>
+  </header>
+
+  <section class="results-content">
+
+    <div class="result-count" id="result-count"></div>
+
+    <section class="overview" id="overview">
+      <div class="overview-label">✦ LINK Overview</div>
+      <h2 id="overview-title">Explore LINK</h2>
+      <p id="overview-description"></p>
+    </section>
+
+    <div id="results-list"></div>
+
+  </section>
+
+</main>
+
+<!-- DETAIL VIEW -->
+<main id="detail-view" class="detail-view hidden">
+
+  <div class="container">
+
+    <button class="back-button" onclick="backToResults()">
+      ← Back to Search Results
+    </button>
+
+  </div>
+
+  <article class="detail-card" id="detail-content"></article>
+
+</main>
+
+<footer>
+  <div class="footer-brand">LINK</div>
+  <div>Advance Your World.</div>
+
+  <div class="footer-links">
+    <a href="https://getlinked.co.za">Website</a>
+    <a href="mailto:office@getlinked.co.za">Email</a>
+    <a href="tel:+27745718332">Call LINK</a>
+    <a href="https://flam.getlinked.co.za">F.L.A.M</a>
+  </div>
+
+  <div>GET LINK (PTY) LTD · Mbombela, Mpumalanga, South Africa</div>
+  <div style="margin-top:8px">© <span id="year"></span> LINK. All rights reserved.</div>
+</footer>
+
+<script>
+"use strict";
+
+/* ==================================================
+   LINK DATABASE CONFIGURATION
+   Edit this array to update the trending searches.
+   ================================================== */
+
+const TRENDING_ITEMS = [
+  "Christmas Boost (R1,500 Once-Off)",
+  "Project Green Fever",
+  "Partner Packages (From R650/mo)",
+  "The Linkage Magazine Adverts",
+  "LINK F.L.A.M Freelancers"
+];
+
+/* ==================================================
+   LINK CONTACT CONFIGURATION
+   ================================================== */
+
+const CONTACT = {
+  phone: "+27745718332",
+  displayPhone: "+27 74 571 8332",
+  email: "office@getlinked.co.za",
+  whatsappMessage: "Hello LINK! I would like more information about your services."
+};
+
+/* ==================================================
+   SEARCH DATABASE
+
+   Add new offerings as objects.
+   Fields:
+   id, title, category, price, description,
+   breadcrumb, keywords, deliverables, promo, link
+   ================================================== */
+
+const DATABASE = [
+
+{
+  id: "connect",
+  title: "LINK Connect",
+  category: "Packages",
+  price: "R650/month",
+  description: "An accessible LINK Partner Package designed for small and emerging businesses wanting to connect with their local community and gain visibility.",
+  breadcrumb: "packages/link-connect",
+  keywords: "partner package small business emerging business green fever local exposure",
+  deliverables: [
+    "LINK Partner Package",
+    "Local business visibility through the LINK network",
+    "Green Fever support for 1 person",
+    "Access to LINK's business and community ecosystem"
+  ],
+  promo: "A practical starting point for businesses looking to become part of the LINK network."
+},
+
+{
+  id: "grow",
+  title: "LINK Grow",
+  category: "Packages",
+  price: "R1,000/month",
+  description: "A stronger local presence for businesses looking to grow their visibility through LINK's media, advertising and community network.",
+  breadcrumb: "packages/link-grow",
+  keywords: "partner package grow business advertising full page A4 magazine",
+  deliverables: [
+    "LINK Partner Package",
+    "1 full-page A4 advert per month",
+    "Increased local business visibility",
+    "Access to the LINK network"
+  ],
+  promo: "Designed for businesses ready to strengthen their local presence."
+},
+
+{
+  id: "impact",
+  title: "LINK Impact",
+  category: "Packages",
+  price: "R1,600/month",
+  description: "An enhanced partnership offering increased exposure and a more active role in the LINK ecosystem.",
+  breadcrumb: "packages/link-impact",
+  keywords: "impact package business exposure posts printed copies partner",
+  deliverables: [
+    "LINK Partner Package",
+    "2 social/network posts",
+    "2 printed copies per week",
+    "Increased exposure through LINK",
+    "Active participation in the LINK network"
+  ],
+  promo: "For businesses looking to participate more actively in the local network."
+},
+
+{
+  id: "christmas",
+  title: "Christmas Boost",
+  category: "Packages",
+  price: "R1,500 once-off",
+  description: "A limited festive promotional package helping businesses increase their visibility through social media, network exposure and printed advertising.",
+  breadcrumb: "packages/christmas-boost",
+  keywords: "christmas festive promotion holiday december advertising boost social posts",
+  deliverables: [
+    "4 social/network posts",
+    "1 full-page A4 advert",
+    "2 printed copies"
+  ],
+  promo: "Limited festive offer. Ends 25 December. Once-off payment of R1,500."
+},
+
+{
+  id: "gfp-bronze",
+  title: "Project Green Fever – Bronze",
+  category: "Green Fever",
+  price: "R1,500",
+  description: "Support cleaner public spaces while contributing to paid local work and community improvement.",
+  breadcrumb: "green-fever/bronze",
+  keywords: "GFP project green fever bronze cleanup workers environment public spaces",
+  deliverables: [
+    "Project Green Fever Bronze contribution",
+    "Support for 5 workers",
+    "Community cleanup support",
+    "Contribution towards cleaner public spaces"
+  ],
+  promo: "An opportunity to support visible community improvement and local work."
+},
+
+{
+  id: "gfp-silver",
+  title: "Project Green Fever – Silver",
+  category: "Green Fever",
+  price: "R2,500",
+  description: "A full cleanup package supporting cleaner communities and meaningful environmental improvement.",
+  breadcrumb: "green-fever/silver",
+  keywords: "GFP project green fever silver cleanup cleaner community environment",
+  deliverables: [
+    "Project Green Fever Silver package",
+    "Full cleanup package",
+    "Community cleanliness support",
+    "Environmental improvement contribution"
+  ],
+  promo: "Support cleaner communities through Project Green Fever."
+},
+
+{
+  id: "gfp-gold",
+  title: "Project Green Fever – Gold",
+  category: "Green Fever",
+  price: "R3,500",
+  description: "The enhanced Green Fever contribution, combining community cleanup support with additional Linkage Magazine distribution.",
+  breadcrumb: "green-fever/gold",
+  keywords: "GFP project green fever gold magazine printed copies cleanup",
+  deliverables: [
+    "Everything included in the Silver package",
+    "10 printed copies of The Linkage Magazine",
+    "Community cleanup support",
+    "Contribution towards cleaner public spaces"
+  ],
+  promo: "The expanded Green Fever package with additional magazine distribution."
+},
+
+{
+  id: "magazine",
+  title: "The Linkage Magazine – Adverts & Copies",
+  category: "Magazine",
+  price: "From R280",
+  description: "Reach the LINK community through The Linkage Magazine, featuring advertising opportunities and digital or printed magazine editions.",
+  breadcrumb: "linkage-magazine/adverts",
+  keywords: "magazine linkage advert advertising quarter page full page A4 PDF printed copies bulk",
+  deliverables: [
+    "Quarter-page advert: R280",
+    "Quarter-page bundles: from R295",
+    "Full-page A4 advert: R650",
+    "Full-page A4 bundles: from R685",
+    "Digital 24-page PDF edition: R750",
+    "Printed copy including delivery: R850",
+    "Bulk 10 copies: R2,500"
+  ],
+  promo: "Advertising and edition options are available for businesses and readers."
+},
+
+{
+  id: "flam",
+  title: "LINK F.L.A.M – Local Talent & Freelancers",
+  category: "Talent",
+  price: "Request a match",
+  description: "Connect directly with LINK-authorised local freelancers across Health & Safety, Hair Styling, Website Creation and Automotive services.",
+  breadcrumb: "talent/flam",
+  keywords: "freelancers freelance talent jobs services health safety hair stylist website creator automotive mechanic local skills",
+  deliverables: [
+    "Local freelancer discovery",
+    "Direct matching with LINK-authorised freelancers",
+    "Health & Safety services",
+    "Hair Stylists",
+    "Website Creators",
+    "Automotive services"
+  ],
+  promo: "Discover local talent and connect with service providers through F.L.A.M.",
+  link: "https://flam.getlinked.co.za"
+},
+
+{
+  id: "creative-minds",
+  title: "Creative Minds Computer Training",
+  category: "Partners",
+  price: "Contact for services",
+  description: "A featured local partner based in Nelspruit, offering computer training and skills development opportunities.",
+  breadcrumb: "partners/creative-minds",
+  keywords: "creative minds computer training computer skills education courses Nelspruit digital training",
+  deliverables: [
+    "Computer training",
+    "Skills development",
+    "Local training services",
+    "Telephone: 013 741 5235"
+  ],
+  promo: "Featured LINK local partner.",
+  phone: "0137415235"
+},
+
+{
+  id: "dshe",
+  title: "D-SHE Training & Consulting",
+  category: "Partners",
+  price: "Contact for services",
+  description: "A featured LINK partner providing Health & Safety training, consulting and related professional services.",
+  breadcrumb: "partners/d-she",
+  keywords: "D-SHE safety health safety training consulting compliance courses occupational workplace",
+  deliverables: [
+    "Health & Safety services",
+    "Professional training",
+    "Consulting",
+    "Telephone: +27 83 766 1020"
+  ],
+  promo: "Featured LINK partner. Explore training and consulting services.",
+  phone: "+27837661020",
+  link: "https://www.safetydshe.co.za"
+},
+
+{
+  id: "zoelife",
+  title: "Zoe Life Natural Linen",
+  category: "Partners",
+  price: "Visit website",
+  description: "A featured LINK local partner offering natural linen products.",
+  breadcrumb: "partners/zoe-life",
+  keywords: "zoe life natural linen home lifestyle textile bedding linen products",
+  deliverables: [
+    "Natural linen products",
+    "Home and lifestyle offerings",
+    "Online product discovery"
+  ],
+  promo: "Discover Zoe Life Natural Linen online.",
+  link: "https://zoelife.co.za"
+}
+
+];
+
+/* ==================================================
+   APPLICATION STATE
+   ================================================== */
+
+let currentView = "home";
+let currentQuery = "";
+let currentFilter = "All";
+let previousQuery = "";
+let selectedItem = null;
+
+const $ = id => document.getElementById(id);
+
+const homeView = $("home-view");
+const resultsView = $("results-view");
+const detailView = $("detail-view");
+
+const homeInput = $("home-search");
+const resultsInput = $("results-search");
+
+const FILTERS = {
+  "All": null,
+  "Packages": ["Packages"],
+  "Green Fever": ["Green Fever"],
+  "Magazine": ["Magazine"],
+  "Talent": ["Talent"],
+  "Partners": ["Partners"]
+};
+
+/* ==================================================
+   TRENDING RENDER
+   ================================================== */
+
+function renderTrending() {
+  $("trending-list").innerHTML = TRENDING_ITEMS.map(item => `
+    <button class="trending-item" data-query="${escapeHTML(item)}">
+      <span>
+        <span class="trending-arrow">↗</span>
+        ${escapeHTML(item)}
+      </span>
+      <span>→</span>
+    </button>
+  `).join("");
+
+  document.querySelectorAll(".trending-item").forEach(button => {
+    button.addEventListener("click", () => {
+      performSearch(button.dataset.query);
+    });
+  });
+}
+
+/* ==================================================
+   SAFE HTML OUTPUT
+   ================================================== */
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+/* ==================================================
+   SEARCH ENGINE
+   ================================================== */
+
+function normalize(value) {
+  return String(value || "")
+    .toLowerCase()
+    .replace(/[–—]/g, "-")
+    .replace(/[^\w\s.-]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function getSearchScore(item, query) {
+  const q = normalize(query);
+  if (!q) return 0;
+
+  const words = q.split(" ").filter(Boolean);
+
+  const title = normalize(item.title);
+  const category = normalize(item.category);
+  const description = normalize(item.description);
+  const keywords = normalize(item.keywords);
+  const price = normalize(item.price);
+
+  const combined = `${title} ${category} ${description} ${keywords} ${price}`;
+
+  let score = 0;
+
+  if (title === q) score += 120;
+  if (title.includes(q)) score += 80;
+  if (category === q) score += 65;
+  if (keywords.includes(q)) score += 45;
+  if (description.includes(q)) score += 20;
+
+  words.forEach(word => {
+    if (title.includes(word)) score += 18;
+    if (keywords.includes(word)) score += 12;
+    if (category.includes(word)) score += 10;
+    if (description.includes(word)) score += 4;
+    if (combined.includes(word)) score += 2;
+  });
+
+  if (words.length > 1 &&
+      words.every(word => combined.includes(word))) {
+    score += 25;
+  }
+
+  return score;
+}
+
+function getResults(query, filter = currentFilter) {
+  let results = DATABASE.map(item => ({
+    item,
+    score: getSearchScore(item, query)
+  }));
+
+  if (query.trim()) {
+    results = results.filter(result => result.score > 0);
+  }
+
+  if (filter !== "All") {
+    results = results.filter(result =>
+      result.item.category === filter
+    );
+  }
+
+  return results.sort((a, b) => b.score - a.score);
+}
+
+/* ==================================================
+   LIVE AUTOCOMPLETE
+   ================================================== */
+
+function buildSuggestions(query) {
+  if (!query.trim()) return [];
+
+  return DATABASE
+    .map(item => ({
+      item,
+      score: getSearchScore(item, query)
+    }))
+    .filter(result => result.score > 0)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 6)
+    .map(result => result.item);
+}
+
+function renderSuggestions(query, container, inputType) {
+  const box = $(container);
+
+  if (!query.trim()) {
+    box.classList.remove("show");
+    box.innerHTML = "";
+    return;
+  }
+
+  const matches = buildSuggestions(query);
+
+  if (!matches.length) {
+    box.innerHTML = `
+      <button class="suggestion-item" type="button"
+        onclick="performSearchFromInput('${inputType}')">
+        <span class="suggestion-icon">⌕</span>
+        Search for "${escapeHTML(query)}"
+      </button>`;
+    box.classList.add("show");
+    return;
+  }
+
+  box.innerHTML = matches.map(item => `
+    <button class="suggestion-item" type="button"
+      data-id="${escapeHTML(item.id)}">
+      <span class="suggestion-icon">⌕</span>
+      <span>
+        <strong>${escapeHTML(item.title)}</strong>
+        <small style="display:block;color:#777">
+          ${escapeHTML(item.category)} · ${escapeHTML(item.price)}
+        </small>
+      </span>
+    </button>
+  `).join("");
+
+  box.querySelectorAll("[data-id]").forEach(button => {
+    button.addEventListener("click", () => {
+      const item = DATABASE.find(
+        entry => entry.id === button.dataset.id
+      );
+
+      if (item) openDetail(item);
+    });
+  });
+
+  box.classList.add("show");
+}
+
+function updateClearButton(input, button) {
+  $(button).classList.toggle("hidden", !$(input).value);
+}
+
+homeInput.addEventListener("input", () => {
+  renderSuggestions(
+    homeInput.value,
+    "home-suggestions",
+    "home"
+  );
+  updateClearButton("home-search", "home-clear");
+});
+
+resultsInput.addEventListener("input", () => {
+  renderSuggestions(
+    resultsInput.value,
+    "results-suggestions",
+    "results"
+  );
+  updateClearButton("results-search", "results-clear");
+});
+
+homeInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    performSearch(homeInput.value);
+  }
+});
+
+resultsInput.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    performSearch(resultsInput.value);
+  }
+});
+
+document.addEventListener("click", event => {
+  if (!event.target.closest(".search-wrapper")) {
+    $("home-suggestions").classList.remove("show");
+  }
+
+  if (!event.target.closest(".results-search")) {
+    $("results-suggestions").classList.remove("show");
+  }
+});
+
+/* ==================================================
+   SEARCH NAVIGATION
+   ================================================== */
+
+function hideAllViews() {
+  homeView.classList.add("hidden");
+  resultsView.classList.add("hidden");
+  detailView.classList.add("hidden");
+}
+
+function performSearch(query) {
+  query = String(query || "").trim();
+
+  if (!query) {
+    goHome();
+    return;
+  }
+
+  currentQuery = query;
+  previousQuery = query;
+  currentFilter = "All";
+
+  homeInput.value = query;
+  resultsInput.value = query;
+
+  hideAllViews();
+
+  $("home-header").classList.add("hidden");
+  resultsView.classList.remove("hidden");
+
+  $("home-suggestions").classList.remove("show");
+  $("results-suggestions").classList.remove("show");
+
+  updateClearButton("results-search", "results-clear");
+
+  currentView = "results";
+
+  renderResults();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function performSearchFromInput(source) {
+  const query = source === "home"
+    ? homeInput.value
+    : resultsInput.value;
+
+  performSearch(query);
+}
+
+function goHome() {
+  hideAllViews();
+
+  $("home-header").classList.remove("hidden");
+  homeView.classList.remove("hidden");
+
+  currentView = "home";
+  currentQuery = "";
+  currentFilter = "All";
+
+  homeInput.value = "";
+  resultsInput.value = "";
+
+  $("home-suggestions").classList.remove("show");
+  $("results-suggestions").classList.remove("show");
+
+  updateClearButton("home-search", "home-clear");
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function clearSearch(source) {
+  if (source === "home") {
+    homeInput.value = "";
+    $("home-suggestions").classList.remove("show");
+    updateClearButton("home-search", "home-clear");
+    homeInput.focus();
+  } else {
+    resultsInput.value = "";
+    $("results-suggestions").classList.remove("show");
+    updateClearButton("results-search", "results-clear");
+    resultsInput.focus();
+    performSearch("");
+  }
+}
+
+/* ==================================================
+   CATEGORY FILTERS
+   ================================================== */
+
+function searchCategory(category) {
+  const query = category === "All" ? "" : category;
+  currentFilter = category;
+
+  performSearch(query);
+  setFilter(category);
+}
+
+function setFilter(filter, button) {
+  currentFilter = filter;
+
+  document.querySelectorAll(".tab").forEach(tab => {
+    tab.classList.toggle(
+      "active",
+      tab.textContent.trim() === filter
+    );
+  });
+
+  if (button) {
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.classList.remove("active");
+    });
+    button.classList.add("active");
+  }
+
+  renderResults();
+}
+
+/* ==================================================
+   DYNAMIC LINK OVERVIEW
+   ================================================== */
+
+function getOverview(query, results) {
+  const normalizedQuery = normalize(query);
+
+  if (!normalizedQuery) {
+    return {
+      title: "Explore the LINK ecosystem",
+      description:
+        "LINK connects local businesses, freelancers, community projects and audiences through services, media, partnerships and meaningful local impact."
+    };
+  }
+
+  if (normalizedQuery.includes("christmas")) {
+    return {
+      title: "Christmas Boost",
+      description:
+        "The LINK Christmas Boost is a limited R1,500 once-off promotional package. It includes four social/network posts, one full-page A4 advert and two printed copies. Offer ends 25 December."
+    };
+  }
+
+  if (normalizedQuery.includes("green fever")) {
+    return {
+      title: "Project Green Fever",
+      description:
+        "Project Green Fever supports cleaner public spaces and paid local work. Explore Bronze, Silver and Gold contribution options."
+    };
+  }
+
+  if (normalizedQuery.includes("magazine") ||
+      normalizedQuery.includes("linkage") ||
+      normalizedQuery.includes("advert")) {
+    return {
+      title: "The Linkage Magazine",
+      description:
+        "The Linkage Magazine connects people through community stories, local business exposure and advertising opportunities. Choose from advert placements, digital editions and printed copies."
+    };
+  }
+
+  if (normalizedQuery.includes("flam") ||
+      normalizedQuery.includes("freelancer") ||
+      normalizedQuery.includes("talent")) {
+    return {
+      title: "LINK F.L.A.M",
+      description:
+        "Find LINK-authorised local talent across Health & Safety, Hair Styling, Website Creation and Automotive services."
+    };
+  }
+
+  if (normalizedQuery.includes("partner") ||
+      normalizedQuery.includes("package") ||
+      normalizedQuery.includes("connect") ||
+      normalizedQuery.includes("grow") ||
+      normalizedQuery.includes("impact")) {
+    return {
+      title: "LINK Partner Packages",
+      description:
+        "LINK offers three partner levels: Connect at R650/month, Grow at R1,000/month and Impact at R1,600/month. Each provides different opportunities for visibility and participation in the LINK network."
+    };
+  }
+
+  if (results.length) {
+    const categories = [...new Set(
+      results.map(result => result.item.category)
+    )];
+
+    return {
+      title: `Explore ${query} on LINK`,
+      description:
+        `We found ${results.length} relevant LINK result(s) across ${categories.join(", ")}. Explore the available offerings and connect directly with LINK for more information.`
+    };
+  }
+
+  return {
+    title: `Searching LINK for "${query}"`,
+    description:
+      "No exact match was found. Try another keyword, service, business name or category to explore the LINK network."
+  };
+}
+
+/* ==================================================
+   RENDER SEARCH RESULTS
+   ================================================== */
+
+function renderResults() {
+  const results = getResults(currentQuery, currentFilter);
+
+  const overview = getOverview(currentQuery, results);
+
+  $("overview-title").textContent = overview.title;
+  $("overview-description").textContent = overview.description;
+
+  $("result-count").textContent =
+    `${results.length} result${results.length === 1 ? "" : "s"} found`;
+
+  if (!results.length) {
+    $("results-list").innerHTML = `
+      <div class="empty-state">
+        <h3>No results found</h3>
+        <p>Try another keyword or select a different category.</p>
+        <button class="cta cta-whatsapp"
+          style="margin-top:20px"
+          onclick="contactLINK()">
+          Ask LINK for assistance
+        </button>
+      </div>
+    `;
+    return;
+  }
+
+  $("results-list").innerHTML = results.map(({item, score}) => `
+    <article class="result-card">
+
+      <div class="breadcrumb">
+        getlinked.co.za › ${escapeHTML(item.breadcrumb)}
+      </div>
+
+      <a href="#${escapeHTML(item.id)}"
+         class="result-title"
+         data-detail="${escapeHTML(item.id)}">
+        ${escapeHTML(item.title)}
+      </a>
+
+      <p class="result-description">
+        ${escapeHTML(item.description)}
+      </p>
+
+      <div class="result-meta">
+        <span class="price-badge">${escapeHTML(item.price)}</span>
+        <span class="category-badge">${escapeHTML(item.category)}</span>
+      </div>
+
+    </article>
+  `).join("");
+
+  $("results-list").querySelectorAll("[data-detail]").forEach(link => {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+
+      const item = DATABASE.find(
+        entry => entry.id === link.dataset.detail
+      );
+
+      if (item) openDetail(item);
+    });
+  });
+}
+
+/* ==================================================
+   SERVICE DETAIL VIEW
+   ================================================== */
+
+function openDetail(item) {
+  if (!item) return;
+
+  selectedItem = item;
+  currentView = "detail";
+
+  hideAllViews();
+  $("detail-view").classList.remove("hidden");
+
+  const phone = item.phone || CONTACT.phone;
+
+  const message =
+    `Hello LINK! I am interested in ${item.title}. Please provide more information.`;
+
+  const whatsappURL =
+    `https://wa.me/${CONTACT.phone}?text=${encodeURIComponent(message)}`;
+
+  const deliverables = item.deliverables.map(deliverable => `
+    <li>${escapeHTML(deliverable)}</li>
+  `).join("");
+
+  const externalLink = item.link
+    ? `<a class="cta cta-email" href="${escapeHTML(item.link)}"
+          target="_blank" rel="noopener noreferrer">
+          Visit Website →
+       </a>`
+    : "";
+
+  const promo = item.promo
+    ? `<div class="promo-note">${escapeHTML(item.promo)}</div>`
+    : "";
+
+  $("detail-content").innerHTML = `
+
+    <div class="detail-banner">
+
+      <div class="detail-category">
+        LINK / ${escapeHTML(item.category)}
+      </div>
+
+      <h1>${escapeHTML(item.title)}</h1>
+
+      <div class="detail-price">
+        ${escapeHTML(item.price)}
+      </div>
+
+    </div>
+
+    <div class="detail-body">
+
+      <section class="detail-section">
+        <h3>Overview</h3>
+        <p>${escapeHTML(item.description)}</p>
+      </section>
+
+      <section class="detail-section">
+        <h3>What's Included</h3>
+        <ul class="deliverables">
+          ${deliverables}
+        </ul>
+      </section>
+
+      <section class="detail-section">
+        <h3>Additional Information</h3>
+        ${promo}
+      </section>
+
+      <section class="detail-section">
+        <h3>Connect with LINK</h3>
+        <p>
+          Interested in this offering?
+          Contact LINK directly for enquiries, availability and bookings.
+        </p>
+
+        <div class="detail-cta">
+
+          <a class="cta cta-whatsapp"
+             href="${whatsappURL}"
+             target="_blank"
+             rel="noopener noreferrer">
+            Book via WhatsApp
+          </a>
+
+          <a class="cta cta-call"
+             href="tel:${escapeHTML(phone)}">
+            Call ${escapeHTML(phone)}
+          </a>
+
+          <a class="cta cta-email"
+             href="mailto:${CONTACT.email}?subject=${encodeURIComponent(
+               "LINK Enquiry: " + item.title
+             )}">
+            Email LINK
+          </a>
+
+          ${externalLink}
+
+        </div>
+      </section>
+
+    </div>
+  `;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function backToResults() {
+  hideAllViews();
+  resultsView.classList.remove("hidden");
+
+  currentView = "results";
+
+  renderResults();
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ==================================================
+   CONTACT ACTIONS
+   ================================================== */
+
+function contactLINK() {
+  const message = encodeURIComponent(CONTACT.whatsappMessage);
+
+  window.open(
+    `https://wa.me/${CONTACT.phone}?text=${message}`,
+    "_blank",
+    "noopener,noreferrer"
+  );
+}
+
+/* ==================================================
+   INITIALISE APPLICATION
+   ================================================== */
+
+function initialise() {
+  $("year").textContent = new Date().getFullYear();
+
+  renderTrending();
+
+  currentView = "home";
+
+  // Support browser back navigation.
+  window.addEventListener("popstate", () => {
+    if (currentView === "detail") {
+      backToResults();
+    } else {
+      goHome();
+    }
+  });
+}
+
+initialise();
+
+</script>
+
+</body>
+</html>
