@@ -2,6 +2,20 @@
 (function(){
 const el=id=>document.getElementById(id);
 
+/* ---- cards: magazine products, venue, FLAM search words ---- */
+const mag=(id,name,price,text)=>({id,title:"Linkage Magazine – "+name,category:"Magazine",price,description:text+" in The Linkage Magazine range.",breadcrumb:"linkage-magazine/"+id,keywords:"the linkage magazine adverts advertising "+name,deliverables:[name],promo:""});
+DATABASE.splice(DATABASE.findIndex(i=>i.id==="magazine"),1,
+ mag("mag-quarter","Quarter-page advert","R280","A quarter-page advert"),
+ mag("mag-quarter-bundle","Quarter-page bundles","From R295","Quarter-page advert bundles"),
+ mag("mag-a4","Full-page A4 advert","R650","A full-page A4 advert"),
+ mag("mag-a4-bundle","Full-page A4 bundles","From R685","Full-page A4 advert bundles"),
+ mag("mag-pdf","Digital 24-page PDF edition","R750","The digital 24-page PDF edition"),
+ mag("mag-print","Printed copy incl. delivery","R850","A printed copy, delivered,"),
+ mag("mag-bulk10","Bulk 10 printed copies","R2,500","A bulk order of 10 printed copies"));
+DATABASE.find(i=>i.id==="flam").keywords+=" flam f.l.a.m platform register freelancer";
+DATABASE.push({id:"venue",title:"Haven – Our Venue",category:"Venue",price:"Enquire",description:"Discover Haven, the LINK venue.",breadcrumb:"venue/haven",keywords:"venue haven cafe café events bookings hire",deliverables:["Venue information on the Haven site","Enquiries through LINK"],promo:"",link:"https://haven.getlinked.co.za"});
+FILTERS.Venue=["Venue"];
+
 /* ---- images: a photo at assets/img/NAME.jpg replaces the illustration ---- */
 const pic=(n,alt)=>{const i=new Image();i.className="lk-img";i.alt=alt;i.onerror=()=>{i.onerror=null;i.src="/assets/img/"+n+".svg"};i.src="/assets/img/"+n+".jpg";return i};
 const baseResults=window.renderResults;
@@ -13,13 +27,18 @@ window.renderResults=function(){
   o.prepend(pic("cat-"+cat.toLowerCase().replace(/ /g,"-"),cat));
 };
 const baseDetail=window.openDetail;
-window.openDetail=function(item){baseDetail(item);el("detail-content").prepend(pic(item.id,item.title))};
+window.openDetail=function(item){baseDetail(item);el("detail-content").prepend(pic(item.id,item.title));
+  const row=document.querySelector("#detail-content .detail-cta");
+  row.innerHTML=(item.link?'<a class="cta cta-whatsapp" href="'+escapeHTML(item.link)+'">Visit Platform</a>':"")+'<button type="button" class="cta cta-call">Questions about this? Contact LINK</button>';
+  row.querySelector("button").onclick=()=>contactLINK(item.title);
+  row.previousElementSibling.textContent="Send us your details and any questions or comments.";
+};
 
 /* ---- FAQs in the search bar ---- */
 const open=new Date()<new Date("2026-12-26T00:00:00+02:00");
 const FAQ=[
 ["What is LINK?","LINK connects local businesses, freelancers, community projects and audiences in Mbombela through services, media and partnerships."],
-["How can I register as a freelancer?",'Visit <a href="https://flam.getlinked.co.za" target="_blank" rel="noopener"><u>LINK F.L.A.M</u></a> or send us a message with the Contact button.'],
+["How can I register as a freelancer?",'Visit <a href="https://flam.getlinked.co.za" ><u>LINK F.L.A.M</u></a> or send us a message with the Contact button.'],
 ["Are the Christmas packages still available?",open?"Yes. Christmas Boost is R1,500 once-off and ends on 25 December.":"The 2026 Christmas Boost has ended. Contact us about current packages."]];
 ["home","results"].forEach(k=>{
   const input=el(k+"-search"),box=el(k+"-suggestions");
@@ -38,7 +57,7 @@ const modal=el("lk-contact"),form=el("lk-form"),msg=form.querySelector(".lx-err"
 const close=()=>modal.classList.remove("show");
 modal.querySelector(".lx-close").onclick=close;
 modal.onclick=e=>{if(e.target===modal)close()};
-window.contactLINK=()=>{msg.textContent="";modal.classList.add("show")};
+window.contactLINK=about=>{msg.textContent="";form.elements.query.value=about?"I have a question about "+about+".\n":"";modal.classList.add("show")};
 form.onsubmit=async e=>{
   e.preventDefault();btn.disabled=true;msg.textContent="Sending...";
   try{
@@ -55,8 +74,18 @@ const row=document.createElement("div");row.className="pay-logos";
   const i=new Image();i.alt=n;i.onerror=()=>i.replaceWith(n);i.src="/assets/pay/"+f+".svg";row.append(i)});
 el("lx-pay").after(row);
 
+/* ---- partner logos: upload to assets/partners/ ---- */
+const strip=document.createElement("section");strip.className="partners hidden";strip.setAttribute("aria-label","Our partners");
+const track=document.createElement("div");strip.append(track);el("home-view").append(strip);
+Promise.all([["d-she","D-SHE"],["haven","Haven Café"],["calvary","Calvary Christian School"],["raaia","House of Raaia"],["creative-minds","Creative Minds"],["zoelife","Zoe Life"],["glenwood","Glenwood Speedway"]].map(([f,n])=>new Promise(ok=>{const i=new Image();i.alt=n;i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src="/assets/partners/"+f+".png"}))).then(all=>{
+  const logos=all.filter(Boolean);if(!logos.length)return;
+  const set=[];while(set.length<7)set.push(...logos);
+  [...set,...set].forEach(i=>track.append(i.cloneNode()));strip.classList.remove("hidden");
+});
+
 /* ---- terms and conditions ---- */
 const BASE="https://www.getlinked.co.za/terms-and-conditions/";
+
 const h=(t,p)=>"<h3>"+t+"</h3><p>"+p+"</p>";
 const TERMS=[
 ["Privacy Policy","privacy-policy",
@@ -70,10 +99,43 @@ h("Data Retention","The information will be securely stored and used strictly fo
 h("Security Measures","LINK employs advanced security measures to protect your data from unauthorized access, breaches, or misuse.")+
 h("Policy Updates","This privacy policy may be updated periodically to reflect changes in our practices or legal requirements. All updates will be communicated appropriately.")+
 h("Contact Us","For any concerns or inquiries regarding this Privacy Policy, please reach out to us.<br>Thank you for trusting LINK with your information. We are committed to safeguarding your privacy and delivering exceptional service.")],
-["General T&Cs","general-terms-conditions"],
-["Project Green Fever","project-green-fever-terms-and-conditions"],
+["General T&Cs","general-terms-conditions",
+h("Introduction","These Terms and Conditions govern the use of LINK, a System designed to connect individuals, communities, and businesses with professionals. By using LINK, you agree to comply and that you understand with these terms and conditions.")+
+h("Definitions","Service Seeker: An individual, community, or business that uses LINK to find and connect with professionals.<br>Service Provider: A professional who offers their expertise, services, or products through LINK.<br>System: LINK's interface, including its website and mobile applications, which facilitates connections between Service Seekers and Service Providers.")+
+h("Scope of Services","• Provision of a system to connect individuals, communities, and businesses with professionals at a set price from LINK.<br>• Facilitation of communication and transactions between users.<br>• Verification processes to ensure Service Providers meet basic professional standards.")+
+h("User Responsibilities","For Service Seekers:<br>• Provide accurate and up-to-date information when submitting requests.<br>• Use the system responsibly and ethically to engage with Service Providers.<br>• Ensure payment for services received, as per agreements made directly with LINK.<br><br>For Service Providers:<br>• Maintain a professional standard in all interactions and services provided through LINK.<br>• Provide truthful information regarding qualifications and experience.<br>• Comply with any applicable laws and regulations governing their services.")+
+h("Fees and Payments","• LINK may charge a fee for facilitating connections or transactions between users.<br>• Payment methods and fees will be clearly outlined during bookings.<br>• All financial transactions are subject to third-party payment processor terms.")+
+h("Privacy and Data Protection","LINK prioritizes the security and confidentiality of user data. By using LINK, users agree to the collection, storage, and usage of personal data in accordance with our Privacy Policy.")+
+h("Dispute Resolution","• LINK provides a mechanism for dispute resolution between Service Seekers and Service Providers.<br>• In cases where disputes cannot be resolved through the platform, external mediation may be required.")+
+h("Limitation of Liability","• LINK is a middle-point platform and does not guarantee the quality or reliability of services provided by Service Providers.<br>• Users assume full responsibility for agreements made directly between Service Seekers and Service Providers.")+
+h("Termination of Use","• LINK reserves the right to suspend or terminate user accounts in cases of misuse, fraud, or violation of Terms and Conditions.<br>• Users may terminate their account at any time by following the account deletion/ban process outlined on the platform.")+
+h("Modification of Terms","LINK retains the right to amend or update these Terms and Conditions at any time. Users will be notified of significant changes, and continued use of the platform constitutes acceptance of such changes.")+
+h("Contact Information","For questions or concerns regarding these Terms and Conditions, users may contact LINK’s support team via the platform or email provided.")+
+h("Conclusion","By using LINK, users agree to abide by these Terms and Conditions, fostering a respectful and professional environment for all parties involved.")],
+["Project Green Fever","project-green-fever-terms-and-conditions",
+"<p>LINK’s Project Green Fever Supporter Packages</p>"+
+h("1. Purpose","Project Green Fever is LINK’s community-driven initiative focused on environmental care, community development, and positive social impact. Supporter packages are designed to help fund and sustain these initiatives.")+
+h("2. Supporter Contributions","All package payments are voluntary contributions made in support of Project Green Fever's mission and activities.<br>Supporter packages are available as once-off contributions and do not constitute a subscription, membership, investment, ownership stake, or employment agreement.")+
+h("3. Package Benefits","Benefits associated with each package are provided as described at the time of purchase. LINK reserves the right to modify, improve, replace, or discontinue package benefits where necessary to support the long-term sustainability of the initiative.")+
+h("4. Community Participation","Supporters may be invited to participate in community outreach activities, environmental projects, and related initiatives.<br>Participation in any outreach activity is entirely voluntary and subject to:<br>• Availability of opportunities<br>• Event capacity limitations<br>• Health and safety requirements<br>• Compliance with project guidelines and instructions<br>Project Green Fever does not guarantee participation in every outreach activity.")+
+h("5. Recognition","Where recognition forms part of a package, supporters grant permission for their name, business name, or organisation name to be acknowledged by LINK through its communication channels unless otherwise requested in writing.")+
+h("6. Refund Policy","As supporter contributions are used to fund community initiatives, environmental projects, operational costs, and programme development, payments are generally non-refundable.<br>Refund requests may be considered only where required by applicable law or in cases of duplicate or erroneous payments.")+
+h("7. Project Implementation","LINK will make reasonable efforts to implement and support projects, initiatives, and outreach activities. However, specific projects, timelines, locations, and activities may change due to operational requirements, funding availability, weather conditions, safety considerations, or other unforeseen circumstances.")+
+h("8. Supporter Conduct","Participants attending outreach activities are expected to:<br>• Treat others with respect and dignity<br>• Follow safety instructions and event guidelines<br>• Act responsibly and lawfully<br>• Protect community spaces and the environment<br>LINK reserves the right to remove or restrict participation where conduct is deemed harmful, unsafe, disruptive, discriminatory, or contrary to the values of the initiative.")+
+h("9. Limitation of Liability","Participation in outreach activities is undertaken at the participant's own risk.<br>To the maximum extent permitted by law, Project Green Fever, LINK, its volunteers, partners, and representatives shall not be liable for any loss, damage, injury, or expense arising from participation in any project, outreach activity, event, or initiative.")+
+h("10. Privacy","Personal information provided by supporters will be used solely for administration, communication, recognition (where applicable), and the operation of Project Green Fever activities.<br>Personal information will not be sold to third parties.")+
+h("11. Amendments","LINK reserves the right to update these Terms and Conditions at any time. The most current version will be made available through official communication channels and/or the website.")+
+h("12. Acceptance","By purchasing a supporter package or participating in a Project Green Fever activity, the supporter acknowledges that they have read, understood, and agreed to these Terms and Conditions.")],
 ["Freelancer Joining","general-terms-and-conditions-of-joining"],
-["Image Stamper","more-about-links-image-stamper"],
+["Image Stamper","more-about-links-image-stamper",
+"<p>LINK's Image Stamper is a free, browser-based tool that automatically places your logo onto any number of images in one go - no software to install, no technical skills needed.</p>"+
+h("How it works","Upload your PNG logo, drop in your images, choose where you want the logo positioned (any corner) and how large you'd like it, then hit Start. The tool processes everything directly on your device and gives you a single ZIP file to download when it's done.")+
+h("Supported formats","Your logo must be a PNG file (ideally with a transparent background). Images can be JPG or PNG.")+
+h("Recommended devices","• Laptop or desktop PC - the best experience. Any modern Windows, Mac, or Linux machine handles large batches quickly, typically 100 images in under 30 seconds.<br>• Tablet (iPad or Android) - works well for batches up to around 200 images. Processing may take 1–2 minutes depending on image size.<br>• Mobile phone (iOS & Android) - fully supported, though we recommend keeping batches under 100 images for the smoothest experience. Larger phones with more RAM (iPhone 12 and newer, or Android flagships with 6GB+ RAM) will handle more.")+
+h("How many images can I stamp at once?","For most devices we recommend batches of no more than 500 images at a time. The tool can handle up to 2,000 images in a single session on a capable laptop or desktop, but if you're on a phone or older device, stick to 100–200 at a time for best results. There's no limit to how many batches you run.")+
+h("File sizes","Very large image files (above 10MB each) will take longer to process and use more device memory. If you're stamping high-resolution photos straight from a camera, expect processing to be slower on mobile.")+
+h("Privacy","Everything happens locally in your browser. Your images and logo are never uploaded to any server - what stays on your device, stays on your device.")+
+h("Tips for best results","• Use a PNG logo with a transparent background for a clean, professional finish.<br>• If your images vary a lot in size, the Medium logo size setting tends to look the most balanced across the batch.<br>• On mobile, keep your screen on while processing to prevent the browser from pausing in the background.")],
 ["Linkage Magazine","linkage-terms-conditions"]];
 window.showTerms=function(){
   hideAllViews();el("home-header").classList.remove("hidden");el("terms-view").classList.remove("hidden");

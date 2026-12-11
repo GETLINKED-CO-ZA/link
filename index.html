@@ -886,6 +886,7 @@ footer {
         <button class="tab" onclick="setFilter('Magazine',this)">Magazine</button>
         <button class="tab" onclick="setFilter('Talent',this)">Talent</button>
         <button class="tab" onclick="setFilter('Partners',this)">Partners</button>
+        <button class="tab" onclick="setFilter('Venue',this)">Venue</button>
       </nav>
 
     </div>
@@ -1537,6 +1538,13 @@ function searchCategory(category) {
 
 function setFilter(filter, button) {
   currentFilter = filter;
+
+  // A category click is not a custom search, so the search box follows the tab.
+  if (Object.keys(FILTERS).concat("Venue").some(n => n.toLowerCase() === currentQuery.toLowerCase())) {
+    currentQuery = previousQuery = filter === "All" ? "" : filter;
+    resultsInput.value = currentQuery;
+    updateClearButton("results-search", "results-clear");
+  }
 
   document.querySelectorAll(".tab").forEach(tab => {
     tab.classList.toggle(

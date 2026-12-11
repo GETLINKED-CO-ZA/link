@@ -1,15 +1,122 @@
 {
- "connect":   {"title":"LINK Connect","options":[{"sku":"connect","label":"First month (renews monthly)","price":650}]},
- "grow":      {"title":"LINK Grow","options":[{"sku":"grow","label":"First month (renews monthly)","price":1000}]},
- "impact":    {"title":"LINK Impact","options":[{"sku":"impact","label":"First month (renews monthly)","price":1600}]},
- "christmas": {"title":"Christmas Boost","options":[{"sku":"christmas","label":"Once-off","price":1500}]},
- "gfp-bronze":{"title":"Project Green Fever - Bronze","options":[{"sku":"gfp-bronze","label":"Bronze","price":1500}]},
- "gfp-silver":{"title":"Project Green Fever - Silver","options":[{"sku":"gfp-silver","label":"Silver","price":2500}]},
- "gfp-gold":  {"title":"Project Green Fever - Gold","options":[{"sku":"gfp-gold","label":"Gold","price":3500}]},
- "magazine":  {"title":"The Linkage Magazine","options":[
-   {"sku":"mag-quarter","label":"Quarter-page advert","price":280},
-   {"sku":"mag-a4","label":"Full-page A4 advert","price":650},
-   {"sku":"mag-pdf","label":"Digital 24-page PDF edition","price":750},
-   {"sku":"mag-print","label":"Printed copy incl. delivery","price":850},
-   {"sku":"mag-bulk10","label":"Bulk 10 printed copies","price":2500}]}
+ "connect": {
+  "title": "LINK Connect",
+  "options": [
+   {
+    "sku": "connect",
+    "label": "First month (renews monthly)",
+    "price": 650
+   }
+  ]
+ },
+ "grow": {
+  "title": "LINK Grow",
+  "options": [
+   {
+    "sku": "grow",
+    "label": "First month (renews monthly)",
+    "price": 1000
+   }
+  ]
+ },
+ "impact": {
+  "title": "LINK Impact",
+  "options": [
+   {
+    "sku": "impact",
+    "label": "First month (renews monthly)",
+    "price": 1600
+   }
+  ]
+ },
+ "christmas": {
+  "title": "Christmas Boost",
+  "options": [
+   {
+    "sku": "christmas",
+    "label": "Once-off",
+    "price": 1500
+   }
+  ]
+ },
+ "gfp-bronze": {
+  "title": "Project Green Fever - Bronze",
+  "options": [
+   {
+    "sku": "gfp-bronze",
+    "label": "Bronze",
+    "price": 1500
+   }
+  ]
+ },
+ "gfp-silver": {
+  "title": "Project Green Fever - Silver",
+  "options": [
+   {
+    "sku": "gfp-silver",
+    "label": "Silver",
+    "price": 2500
+   }
+  ]
+ },
+ "gfp-gold": {
+  "title": "Project Green Fever - Gold",
+  "options": [
+   {
+    "sku": "gfp-gold",
+    "label": "Gold",
+    "price": 3500
+   }
+  ]
+ },
+ "mag-quarter": {
+  "title": "The Linkage Magazine",
+  "options": [
+   {
+    "sku": "mag-quarter",
+    "label": "Quarter-page advert",
+    "price": 280
+   }
+  ]
+ },
+ "mag-a4": {
+  "title": "The Linkage Magazine",
+  "options": [
+   {
+    "sku": "mag-a4",
+    "label": "Full-page A4 advert",
+    "price": 650
+   }
+  ]
+ },
+ "mag-pdf": {
+  "title": "The Linkage Magazine",
+  "options": [
+   {
+    "sku": "mag-pdf",
+    "label": "Digital 24-page PDF edition",
+    "price": 750
+   }
+  ]
+ },
+ "mag-print": {
+  "title": "The Linkage Magazine",
+  "options": [
+   {
+    "sku": "mag-print",
+    "label": "Printed copy incl. delivery",
+    "price": 850
+   }
+  ]
+ },
+ "mag-bulk10": {
+  "title": "The Linkage Magazine",
+  "options": [
+   {
+    "sku": "mag-bulk10",
+    "label": "Bulk 10 printed copies",
+    "price": 2500
+   }
+  ]
+ }
 }

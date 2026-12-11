@@ -16,3 +16,8 @@
 .pay-logos{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;font-weight:700;color:var(--muted)}
 .pay-logos img{height:26px;max-width:80px}
 .lx-rm{border:1px solid var(--crimson);border-radius:20px;padding:3px 12px;background:#fff;margin-top:6px}
+.partners{width:min(900px,100%);overflow:hidden;margin-top:45px}
+.partners div{display:flex;width:max-content;animation:lkslide 30s linear infinite}
+.partners img{height:56px;width:130px;object-fit:contain;margin-right:40px}
+@keyframes lkslide{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.partners div{animation:none;flex-wrap:wrap;width:auto;justify-content:center;row-gap:16px}}
