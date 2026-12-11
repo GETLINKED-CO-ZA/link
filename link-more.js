@@ -29,7 +29,16 @@ window.renderResults=function(){
 const baseDetail=window.openDetail;
 window.openDetail=function(item){baseDetail(item);el("detail-content").prepend(pic(item.id,item.title));
   const row=document.querySelector("#detail-content .detail-cta");
-  row.innerHTML=(item.link?'<a class="cta cta-whatsapp" href="'+escapeHTML(item.link)+'">Visit Platform</a>':"")+'<button type="button" class="cta cta-call">Questions about this? Contact LINK</button>';
+  const actionLabels={
+    venue:"Make a booking",
+    flam:"Explore F.L.A.M",
+    "creative-minds":"Call Creative Minds",
+    dshe:"Visit D-SHE",
+    zoelife:"Visit Zoe Life"
+  };
+  const actionUrl=item.id==="creative-minds"?"tel:0137415235":item.link;
+  const actionLabel=actionLabels[item.id]||(item.link?"Visit website":"Contact provider");
+  row.innerHTML=(actionUrl?'<a class="cta cta-whatsapp" href="'+escapeHTML(actionUrl)+'"'+(actionUrl.startsWith("http")?' target="_blank" rel="noopener noreferrer"':"")+'>'+escapeHTML(actionLabel)+'</a>':"")+'<button type="button" class="cta cta-call">Questions about this? Contact LINK</button>';
   row.querySelector("button").onclick=()=>contactLINK(item.title);
   row.previousElementSibling.textContent="Send us your details and any questions or comments.";
 };
