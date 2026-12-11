@@ -63,4 +63,4 @@ async function finalize(ref) {
     shell('New order received', 'A customer has paid through the website.', t + `<table width="100%" style="margin-top:18px">${rows}</table>`), c.email);
   return true;
 }
-module.exports = { priceMap, paystack, brevo, finalize, site, env };
+module.exports = { E, shell, sendMail, sender, priceMap, paystack, brevo, finalize, site, env };
