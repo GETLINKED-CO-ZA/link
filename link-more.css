@@ -1,0 +1,18 @@
+.lk-sym{width:18px;height:14px;object-fit:contain;vertical-align:-2px}
+.lk-img{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;border-radius:10px;margin-bottom:14px}
+.detail-card .lk-img{border-radius:0;margin:0}
+.faq-title{padding:12px 20px 4px;font-weight:800;color:var(--crimson);font-size:13px}
+.faq-answer{padding:4px 20px 14px 50px;font-size:13px;background:#fff}
+#terms-view{position:relative;min-height:75vh;padding:40px 0 70px;animation:lkfade .7s ease}
+#terms-view::before{content:"";position:fixed;inset:15%;background:url(/assets/link-symbol.svg) center/contain no-repeat;opacity:.2;pointer-events:none}
+#terms-content{position:relative;max-width:780px}
+#terms-view h1{color:var(--crimson);margin-bottom:18px}
+.tc-buttons{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.tc-buttons button{border:2px solid var(--gold);background:rgba(255,255,255,.85);border-radius:30px;padding:12px 20px;font-weight:800;color:var(--crimson)}
+.tc-buttons button.on{background:var(--crimson);color:#fff}
+#tc-text{animation:lkfade .5s ease}
+#tc-text h3{margin:20px 0 6px;font-size:16px}
+@keyframes lkfade{from{opacity:0}to{opacity:1}}
+.pay-logos{display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;font-weight:700;color:var(--muted)}
+.pay-logos img{height:26px;max-width:80px}
+.lx-rm{border:1px solid var(--crimson);border-radius:20px;padding:3px 12px;background:#fff;margin-top:6px}

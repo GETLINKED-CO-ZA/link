@@ -1,7 +1,7 @@
 LINK - GITHUB + VERCEL SETUP
 
 1. Upload ALL of these files/folders to your GitHub repo (replace the old index.html):
-   index.html, favicon.ico, link-extras.css, link-extras.js, catalogue.json, package.json, assets/, api/
+   index.html, favicon.ico, link-more.css, link-more.js, link-extras.css, link-extras.js, catalogue.json, package.json, assets/, api/
    Vercel redeploys automatically.
 
 2. Vercel > your project > Settings > Environment Variables. Add (all environments):
